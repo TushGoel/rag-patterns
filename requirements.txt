@@ -9,7 +9,7 @@ requests>=2.31.0
 beautifulsoup4>=4.12.0
 
 # Local embeddings (no API key needed)
-sentence-transformers>=2.7.0
+sentence-transformers>=6.3.0
 
 # Hybrid retrieval
 rank-bm25>=0.2.2
