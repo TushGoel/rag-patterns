@@ -6,7 +6,7 @@ pypdf>=4.0.0
 
 # Web ingestion
 requests>=2.31.0
-beautifulsoup4>=4.12.0
+beautifulsoup4>=4.15.0
 
 # Local embeddings (no API key needed)
 sentence-transformers>=2.7.0
