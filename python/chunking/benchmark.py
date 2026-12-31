@@ -37,7 +37,7 @@ class ChunkStats:
             min_chars=min(sizes),
             max_chars=max(sizes),
             std_dev=statistics.stdev(sizes) if len(sizes) > 1 else 0.0,
-            avg_tokens_estimate=statistics.mean(sizes) * 4 // 3,
+            avg_tokens_estimate=statistics.mean(sizes) // 4,
         )
 
     def __str__(self) -> str:

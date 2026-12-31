@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for looking at `rag-patterns`. This repo collects production-shaped RAG
+Thanks for looking at `rag-patterns`. This repo collects RAG
 patterns — ingestion, chunking, retrieval, providers, eval, and observability —
 each one self-contained and testable without API keys. Contributions that add
 a new pattern, harden an existing one, or improve test coverage are welcome.
@@ -44,7 +44,7 @@ pytest python/tests/test_retrieval.py -v
 pytest python/tests/test_retrieval.py::test_vector_retriever_returns_results -v
 ```
 
-All 147 existing tests must stay green. If your change touches a shared
+All 148 existing tests must stay green. If your change touches a shared
 module (`providers/`, `chunking/strategies.py`), run the full suite before
 opening a PR — several other patterns import from those modules.
 
@@ -112,8 +112,8 @@ pattern, plus a matching test file. To add one:
 5. **Document it in `README.md`** as a new numbered pattern, following the
    existing structure: a short code example, then a **Problem → Solution →
    Impact**-style callout or explanatory paragraph, consistent with how the
-   other nine patterns are written. If your pattern is a new top-level
-   capability (not a Staff-level addition), also update the `Project
+   other patterns are written. If your pattern is a new top-level
+   capability (not an advanced-retrieval addition), also update the `Project
    Structure` tree and the `mermaid` System Design diagram if it changes the
    flow.
 6. Run `pytest python/tests/ -v --tb=short` and confirm the full suite

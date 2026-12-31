@@ -125,3 +125,14 @@ def test_chunk_stats_str():
     stats = ChunkStats.from_chunks(chunks, strategy="fixed")
     assert "fixed" in str(stats)
     assert "chunks=" in str(stats)
+
+
+def test_chunk_stats_token_estimate_is_chars_divided_by_four():
+    # Rule of thumb: ~4 characters per English token, so 400 chars ≈ 100 tokens.
+    chunks = [
+        Chunk(text="a" * 400, source="s", chunk_index=i, total_chunks=2,
+              start_char=0, end_char=400, metadata={})
+        for i in range(2)
+    ]
+    stats = ChunkStats.from_chunks(chunks, strategy="fixed")
+    assert stats.avg_tokens_estimate == 100
